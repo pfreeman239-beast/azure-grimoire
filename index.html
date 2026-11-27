@@ -88,6 +88,62 @@ body{
 .rise[data-d="2"]{transition-delay:.2s}
 .rise[data-d="3"]{transition-delay:.3s}
 
+/* ══ AMARRA PROMO — top banner, the single loudest CTA on the page ══ */
+.amarra-promo{
+  position:relative;
+  padding:clamp(3rem,8vh,5rem) 0 clamp(2.5rem,6vh,3.75rem);
+  border-bottom:1px solid rgba(217,168,92,.32);
+  background:
+    radial-gradient(ellipse 85% 130% at 50% -25%,rgba(217,168,92,.16),transparent 62%),
+    linear-gradient(180deg,rgba(18,21,28,.97),var(--ink) 88%);
+  text-align:center;
+  overflow:hidden;
+}
+.amarra-promo::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 50% 0%,rgba(91,155,232,.12),transparent 55%);
+}
+.amarra-inner{max-width:44rem;position:relative;z-index:1}
+.amarra-inner .mark{justify-content:center}
+.amarra-title{
+  font-size:clamp(2.3rem,5.6vw,3.8rem);
+  margin-top:1.15rem;
+}
+.amarra-title .sub{
+  display:block;font-style:italic;color:var(--gold);
+  font-size:.42em;letter-spacing:.03em;margin-top:.55rem;
+}
+.amarra-sub{
+  margin:1.35rem auto 0;max-width:44ch;
+  font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.62;
+  color:rgba(232,230,223,.74);font-style:italic;
+}
+.amarra-cta{
+  display:inline-flex;align-items:center;gap:1.1rem;
+  margin-top:2.1rem;padding:1.2rem 1.9rem 1.2rem 2.2rem;
+  text-decoration:none;color:var(--ink-deep);
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  box-shadow:0 16px 40px rgba(217,168,92,.3),0 2px 0 rgba(255,255,255,.3) inset;
+  transition:transform .3s cubic-bezier(.2,.6,.3,1),box-shadow .3s ease;
+}
+.amarra-cta-text{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left}
+.amarra-cta-k{
+  font-family:'IBM Plex Mono',monospace;font-size:.62rem;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(13,15,20,.68);
+}
+.amarra-cta-t{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:1.22rem;letter-spacing:.01em;
+}
+.amarra-cta-arrow{font-size:1.35rem;line-height:1;transition:transform .3s ease}
+.amarra-cta:hover{transform:translateY(-3px);box-shadow:0 22px 54px rgba(217,168,92,.42),0 2px 0 rgba(255,255,255,.35) inset}
+.amarra-cta:hover .amarra-cta-arrow{transform:translateX(6px)}
+.amarra-cta:focus-visible{outline:2px solid var(--vellum);outline-offset:4px}
+.amarra-note{
+  margin-top:1.15rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--vellum-faint);
+}
+
 /* ══ HERO ════════════════════════════════════════════════════════ */
 .hero{
   min-height:100svh;display:flex;align-items:center;
@@ -98,7 +154,7 @@ body{
   display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   gap:clamp(1.5rem,5vw,4rem);align-items:center;
 }
-.hero h1{
+.hero h2.hero-h{
   font-size:clamp(2.6rem,6.4vw,5.1rem);
   margin-top:1.5rem;
 }
@@ -551,6 +607,8 @@ body{
   .wreath{width:min(100%,21rem)}
   .wreath-core h2{font-size:1.2rem}
   .wreath-core .mark{font-size:8px;letter-spacing:.18em}
+  .amarra-cta{flex-direction:column;align-items:center;gap:.6rem;padding:1.2rem 1.6rem;text-align:center}
+  .amarra-cta-text{align-items:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -564,20 +622,37 @@ body{
 <div class="sky" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 
+<!-- ══════════════ AMARRA — top promotion, the first thing on the page ══════════════ -->
+<section class="amarra-promo" aria-labelledby="amarra-h">
+  <div class="shell amarra-inner">
+    <p class="mark rise">New &middot; Just released</p>
+    <h1 id="amarra-h" class="display amarra-title rise" data-d="1">Amarra<span class="sub">Book One &middot; Mk. I Draft</span></h1>
+    <p class="amarra-sub rise" data-d="2">The crew's newest tome, fresh out of the forge and free to read — download it below before anything else on the page.</p>
+    <a class="amarra-cta rise" data-d="2" href="https://raw.githubusercontent.com/pfreeman239-beast/azure-grimoire/main/amarra_book_mk1_draft.pdf" download>
+      <span class="amarra-cta-text">
+        <span class="amarra-cta-k">PDF &middot; Free download</span>
+        <span class="amarra-cta-t">Get Amarra — Book One</span>
+      </span>
+      <span class="amarra-cta-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <p class="amarra-note rise" data-d="3">everything else on this page is below &darr;</p>
+  </div>
+</section>
+
 <!-- ══════════════ HERO ══════════════ -->
 <header class="hero">
   <div class="shell">
     <div class="hero-grid">
       <div>
         <p class="mark rise">Azure Grimoire Project &middot; 2026</p>
-        <h1 class="display rise" data-d="1">Ten works,<br>made by a crew<br>built not to <em>converge.</em></h1>
+        <h2 class="display hero-h rise" data-d="1">Ten works,<br>made by a crew<br>built not to <em>converge.</em></h2>
         <div class="hero-rule rise" data-d="2"></div>
         <p class="hero-sub rise" data-d="2">Draws on history, myth, the occult, the
           mystic, the esoteric, and the sciences alike, hunting the same cognitive
           pattern wherever it's hiding. Once a pattern surfaces, its trace becomes the
           search term for finding the same thread in a completely different domain.</p>
         <a class="latest rise" data-d="3" href="https://raw.githubusercontent.com/pfreeman239-beast/azure-grimoire/main/Gnome_Saga_Book_One_v3_Illustrated.pdf" download>
-          <span class="latest-k">The crew's latest work</span>
+          <span class="latest-k">The crew's previous release</span>
           <span class="latest-t">The Gnome Saga &middot; Book One, Illustrated</span>
           <span class="latest-cta">Download the PDF <span>&rarr;</span></span>
         </a>
@@ -599,8 +674,8 @@ body{
   <!-- ══════════════ SPOTLIGHT — the two newest tomes ══════════════ -->
   <section class="spotlight" aria-labelledby="spotlight-h">
     <div class="shell">
-      <p class="mark rise">Just arrived</p>
-      <h2 id="spotlight-h" class="display rise" data-d="1">Two new tomes,<br>fresh off the <em>press.</em></h2>
+      <p class="mark rise">Also just arrived</p>
+      <h2 id="spotlight-h" class="display rise" data-d="1">Two more tomes,<br>fresh off the <em>press.</em></h2>
       <div class="spotlight-grid">
         <a class="spot rise" data-d="1" href="https://raw.githubusercontent.com/pfreeman239-beast/azure-grimoire/main/enkidu-book-one.pdf" download>
           <span class="spot-k">PDF &middot; Book One of the Enkidu Cycle</span>
